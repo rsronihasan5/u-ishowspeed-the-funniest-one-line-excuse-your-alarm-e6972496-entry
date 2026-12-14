@@ -27,6 +27,8 @@ def validate(text):
     if not 1 <= len(text) <= MAX_CHARS:
         raise ValueError(f"entry is {len(text)} chars, gate is 1-{MAX_CHARS}")
     text.encode("utf-8")  # raises if not encodable
+    if any(ord(ch) < 32 for ch in text):
+        raise ValueError("entry must not contain control characters")
     return text
 
 
